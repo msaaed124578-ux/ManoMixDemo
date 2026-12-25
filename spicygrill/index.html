@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Spicy Grill | سبايسي جريل — العريش</title><meta name="description" content="سبايسي جريل العريش — بيتزا وشاورما ومكرونة نجرسكو وكريب وقنبلة. دليفري: 01099609072">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0;padding:0}body{font-family:Cairo,sans-serif;background:#17100d;color:#fff7ee}
+header{position:sticky;top:0;z-index:20;background:#0f0a08f2;backdrop-filter:blur(8px);padding:12px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #e63b12}
+.logo{font-size:23px;font-weight:900;line-height:1}.logo b{color:#ff5a1f}.logo small{display:block;font-size:11px;opacity:.8;font-weight:700}
+.badge{background:#e63b12;color:#fff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px}
+.hero{text-align:center;padding:54px 20px 42px;background:radial-gradient(circle at 50% -10%,#ff5a1f66,transparent 55%),linear-gradient(180deg,#241109,#17100d)}
+.hero .flame{font-size:52px}.hero h1{font-size:44px;font-weight:900}.hero h1 b{color:#ff5a1f}
+.hero p{font-size:18px;font-weight:800;margin:8px 0}.hero .sub{opacity:.85;font-size:14px;font-weight:600}
+.btn{position:relative;overflow:hidden;display:inline-block;background:linear-gradient(90deg,#e63b12,#ff7a1a);color:#fff;border:none;border-radius:28px;padding:13px 30px;font-family:Cairo;font-weight:900;font-size:16px;cursor:pointer;text-decoration:none;margin:16px 4px 0}
+.btn::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,#ffffffaa,transparent);transform:skewX(-20deg);animation:shine 2.8s infinite}
+@keyframes shine{0%{left:-80%}45%,100%{left:130%}}
+.btn.ghost{background:transparent;border:2px solid #ff5a1f;color:#ffb38a}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;background:#241a14;color:#fff7ee;border:1px solid #e63b12;border-radius:20px;padding:8px 18px;font-weight:900;cursor:pointer;font-family:Cairo}
+.chip.active{background:#e63b12;color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:4px 16px 24px;max-width:760px;margin:auto}
+.card{background:#241a14;border:1px solid #ffffff14;border-radius:18px;overflow:hidden;transition:.25s}.card:active{transform:scale(.98)}
+.ph{height:120px;display:flex;align-items:center;justify-content:center;font-size:56px;background:radial-gradient(circle at 50% 120%,#ff5a1f88,transparent 60%),linear-gradient(160deg,#33160a,#1c110b)}
+.card .in{padding:12px}.card h3{font-size:16px}.card p{font-size:13px;opacity:.78;min-height:38px;font-weight:600}
+.price{font-weight:900;color:#ffb38a;margin:6px 0;font-size:14px}
+.ig{display:block;font-size:12px;color:#ff8a5c;font-weight:800;margin-bottom:8px;text-decoration:none}
+.add{width:100%;background:linear-gradient(90deg,#e63b12,#ff7a1a);color:#fff;border:none;border-radius:14px;padding:10px;font-family:Cairo;font-weight:900;cursor:pointer;position:relative;overflow:hidden}
+.add::after{content:'';position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,#ffffff88,transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+.info{max-width:760px;margin:auto;padding:0 16px 90px}.info .box{background:#241a14;border:1px solid #ffffff14;border-radius:18px;padding:18px;line-height:2;font-weight:700}
+.info a{color:#ffb38a}
+.bar{position:fixed;bottom:0;left:0;right:0;z-index:30;background:#0f0a08;border-top:2px solid #e63b12;padding:12px 16px;display:flex;gap:10px;align-items:center}
+.bar .tot{font-weight:900;flex:1}.bar button{background:linear-gradient(90deg,#e63b12,#ff7a1a);color:#fff;border:none;border-radius:16px;padding:12px 22px;font-family:Cairo;font-weight:900;cursor:pointer}
+.drawer{position:fixed;inset:0;z-index:40;background:#000a;display:none}.drawer.open{display:block}
+.sheet{position:absolute;bottom:0;left:0;right:0;max-height:86vh;overflow:auto;background:#1e140f;border-radius:24px 24px 0 0;padding:20px}
+.sheet h2{margin-bottom:12px}.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff14;font-weight:800}
+.qty button{width:32px;height:32px;border-radius:10px;border:1px solid #e63b12;background:transparent;color:#fff;font-weight:900;cursor:pointer}
+input,textarea{width:100%;background:#120c09;border:1px solid #ffffff2a;border-radius:14px;color:#fff;padding:12px;font-family:Cairo;margin:8px 0}
+.note{font-size:13px;opacity:.8;font-weight:600;text-align:center;padding:0 20px 18px}
+</style></head><body>
+<header><div class="logo">SPICY <b>GRILL</b><small>سبايسي جريل — العريش 🌶️</small></div><span class="badge">نسخة تجريبية</span></header>
+<section class="hero"><div class="flame">🔥</div><h1>سبايسي <b>جريل</b></h1>
+<p>بيتزا • شاورما • نجرسكو • كريب • قنبلة</p>
+<p class="sub">العريش، ميدان الفواخرية، قدام مسجد أبو بكر الصديق — دليفري لحد باب البيت 🚚</p>
+<a class="btn" href="#menu">شوف المنيو واطلب</a><a class="btn ghost" href="tel:01099609072">اتصل بينا</a></section>
+<nav class="cats" id="cats"></nav>
+<main class="grid" id="menu"></main>
+<p class="note">دي نسخة تجريبية للمعاينة — الصور والأسعار النهائية من منيو المطعم الحقيقي، والأسعار الحالية عند الطلب.</p>
+<section class="info"><div class="box">
+📍 العريش، ميدان الفواخرية، قدام مسجد أبو بكر الصديق<br>
+📞 الدليفري: <a href="tel:01099609072">01099609072</a> — <a href="tel:01208280572">01208280572</a><br>
+📸 إنستجرام: <a href="https://www.instagram.com/spicy.gril/">@spicy.gril</a><br>
+📋 <a href="https://drive.google.com/file/d/1kDy-gd47XH_pZ6xKC-4izw9qLJBA9uNM/view?usp=drivesdk">المنيو الكامل</a>
+</div></section>
+<div class="bar"><div class="tot" id="tot">السلة فاضية</div><button onclick="openCart()">اطلب واتساب 🛵</button></div>
+<div class="drawer" id="drawer"><div class="sheet"><h2>طلبك من سبايسي جريل 🔥</h2><div id="rows"></div>
+<input id="name" placeholder="اسمك"><input id="phone" placeholder="رقم موبايلك" inputmode="tel"><textarea id="addr" rows="2" placeholder="العنوان / ملحوظة"></textarea>
+<button class="btn" style="width:100%" onclick="send()">ابعت الطلب واتساب</button>
+<button class="btn ghost" style="width:100%" onclick="copyOrder()">انسخ الطلب</button>
+<button class="btn ghost" style="width:100%" onclick="document.getElementById('drawer').classList.remove('open')">اقفل</button>
+</div></div>
+<script>
+const WA='201099609072';
+const items=[
+{id:1,cat:'الأكثر طلبًا',name:'القنبلة 💣',desc:'الأوردر الأكثر طلبًا عندنا — جربها ومش هتندم',emoji:'💣',ig:'https://www.instagram.com/reel/DhA9Re2tu-t/'},
+{id:2,cat:'بيتزا',name:'بيتزا سلامي',desc:'سلامي وموتزاريلا سايحة على عجينة طازة',emoji:'🍕',ig:'https://www.instagram.com/p/DOcIGDPDNMp/'},
+{id:3,cat:'بيتزا',name:'بيتزا سبايسي',desc:'فراخ متبلة وفلفل ألوان وموتزاريلا',emoji:'🍕',ig:'https://www.instagram.com/p/DDWwaqmN01a/'},
+{id:4,cat:'مكرونة',name:'مكرونة نجرسكو',desc:'دايبة في الوايت صوص والموتزاريلا وقطع الفراخ',emoji:'🍝',ig:'https://www.instagram.com/p/DD-HP45tpbN/'},
+{id:5,cat:'مكرونة',name:'نجرسكو استربس',desc:'مليانة قطع فراخ استربس وموتزاريلا',emoji:'🍝',ig:'https://www.instagram.com/p/DDS7O1cNjLm/'},
+{id:6,cat:'كريب وشاورما',name:'كريب سبايسي',desc:'اختار الحشو اللي تحبه، دايب في الموتزاريلا',emoji:'🌯',ig:'https://www.instagram.com/p/DDFoTnWOBAF/'},
+{id:7,cat:'كريب وشاورما',name:'شاورما سبايسي',desc:'شاورما بتتبيلة سبايسي الخاصة',emoji:'🥙',ig:'https://www.instagram.com/spicy.gril/'},
+];
+let cat='الكل',cart={};
+const cats=['الكل',...new Set(items.map(i=>i.cat))];
+function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<button class="chip ${c===cat?'active':''}" onclick="cat='${c}';renderCats();render()">${c}</button>`).join('')}
+function render(){document.getElementById('menu').innerHTML=items.filter(i=>cat==='الكل'||i.cat===cat).map(i=>`
+<article class="card"><div class="ph">${i.emoji}</div><div class="in"><h3>${i.name}</h3><p>${i.desc}</p>
+<div class="price">السعر عند الطلب</div><a class="ig" href="${i.ig}" target="_blank" rel="noopener">📸 شوفها بصورها على إنستجرام</a>
+<button class="add" onclick="add(${i.id})">ضيف للطلب +</button></div></article>`).join('')}
+function add(id){cart[id]=(cart[id]||0)+1;bar()}
+function bar(){const n=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('tot').textContent=n?`في السلة: ${n} صنف`:'السلة فاضية'}
+function openCart(){const r=document.getElementById('rows');const ids=Object.keys(cart);
+r.innerHTML=ids.length?ids.map(id=>{const i=items.find(x=>x.id==id);return `<div class="row"><span>${i.name}</span><span class="qty"><button onclick="chg(${id},-1)">−</button> ${cart[id]} <button onclick="chg(${id},1)">+</button></span></div>`}).join(''):'<p>السلة فاضية، ضيف صنف الأول 🔥</p>';
+document.getElementById('drawer').classList.add('open')}
+function chg(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];bar();openCart()}
+function orderText(){const lines=Object.keys(cart).map(id=>{const i=items.find(x=>x.id==id);return `• ${i.name} × ${cart[id]}`});
+return `طلب جديد من موقع سبايسي جريل 🔥\n${lines.join('\n')}\nالاسم: ${document.getElementById('name').value}\nالموبايل: ${document.getElementById('phone').value}\nالعنوان: ${document.getElementById('addr').value}`}
+function send(){if(!Object.keys(cart).length)return alert('ضيف صنف الأول');window.open(`https://wa.me/${WA}?text=${encodeURIComponent(orderText())}`,'_blank')}
+async function copyOrder(){await navigator.clipboard.writeText(orderText());alert('اتنسخ الطلب ✅')}
+renderCats();render();bar();
+</script></body></html>
