@@ -32,6 +32,12 @@ header{position:sticky;top:0;z-index:20;background:#0f0a08f2;backdrop-filter:blu
 .sheet h2{margin-bottom:12px}.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #ffffff14;font-weight:800}
 .qty button{width:32px;height:32px;border-radius:10px;border:1px solid #e63b12;background:transparent;color:#fff;font-weight:900;cursor:pointer}
 input,textarea{width:100%;background:#120c09;border:1px solid #ffffff2a;border-radius:14px;color:#fff;padding:12px;font-family:Cairo;margin:8px 0}
+.fly{position:fixed;z-index:99;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:34px;background:radial-gradient(circle at 50% 120%,#ff5a1f,#33160a);border:2px solid #ff7a1a;box-shadow:0 10px 30px #e63b1288;pointer-events:none}
+.bar.pop{animation:cartpop .45s ease}
+@keyframes cartpop{0%{transform:scale(1)}35%{transform:scale(1.04)}60%{transform:scale(.98)}100%{transform:scale(1)}}
+.bar .tot.pop{animation:totpop .45s ease;color:#ffb38a}
+@keyframes totpop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.burst{position:fixed;z-index:99;font-size:20px;pointer-events:none}
 .note{font-size:13px;opacity:.8;font-weight:600;text-align:center;padding:0 20px 18px}
 </style></head><body>
 <header><div class="logo">SPICY <b>GRILL</b><small>سبايسي جريل — العريش 🌶️</small></div><span class="badge">نسخة تجريبية</span></header>
@@ -72,8 +78,24 @@ function renderCats(){document.getElementById('cats').innerHTML=cats.map(c=>`<bu
 function render(){document.getElementById('menu').innerHTML=items.filter(i=>cat==='الكل'||i.cat===cat).map(i=>`
 <article class="card"><div class="ph">${i.emoji}</div><div class="in"><h3>${i.name}</h3><p>${i.desc}</p>
 <div class="price">السعر عند الطلب</div><a class="ig" href="${i.ig}" target="_blank" rel="noopener">📸 شوفها بصورها على إنستجرام</a>
-<button class="add" onclick="add(${i.id})">ضيف للطلب +</button></div></article>`).join('')}
-function add(id){cart[id]=(cart[id]||0)+1;bar()}
+<button class="add" onclick="add(event,${i.id})">ضيف للطلب +</button></div></article>`).join('')}
+function add(e,id){cart[id]=(cart[id]||0)+1;bar();
+const btn=e.currentTarget,card=btn.closest('.card'),ph=card.querySelector('.ph'),item=items.find(x=>x.id===id);
+const old=btn.textContent;btn.textContent='اتضاف ✓ 🔥';setTimeout(()=>btn.textContent=old,900);
+const r=ph.getBoundingClientRect(),barEl=document.querySelector('.bar'),br=barEl.getBoundingClientRect();
+const fly=document.createElement('div');fly.className='fly';fly.textContent=item.emoji;
+fly.style.left=(r.left+r.width/2-32)+'px';fly.style.top=(r.top+r.height/2-32)+'px';document.body.appendChild(fly);
+const dx=(br.left+br.width/2)-(r.left+r.width/2),dy=(br.top+br.height/2)-(r.top+r.height/2);
+const anim=fly.animate([
+{transform:'translate(0,0) scale(1) rotate(0deg)',opacity:1},
+{transform:`translate(${dx*0.5}px,${dy*0.55-90}px) scale(1.15) rotate(-14deg)`,opacity:1,offset:.55},
+{transform:`translate(${dx}px,${dy}px) scale(.25) rotate(20deg)`,opacity:.85}
+],{duration:750,easing:'cubic-bezier(.3,.7,.3,1)'});
+anim.onfinish=()=>{fly.remove();barEl.classList.remove('pop');void barEl.offsetWidth;barEl.classList.add('pop');
+const tot=document.getElementById('tot');tot.classList.remove('pop');void tot.offsetWidth;tot.classList.add('pop');
+for(let k=0;k<6;k++){const b=document.createElement('div');b.className='burst';b.textContent=k%2?'🔥':'✨';
+b.style.left=(br.left+br.width/2)+'px';b.style.top=(br.top-6)+'px';document.body.appendChild(b);
+const a=(k/6)*Math.PI-Math.PI;b.animate([{transform:'translate(0,0) scale(1)',opacity:1},{transform:`translate(${Math.cos(a)*70}px,${Math.sin(a)*55-30}px) scale(.4)`,opacity:0}],{duration:600,easing:'ease-out'}).onfinish=()=>b.remove()}}}
 function bar(){const n=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById('tot').textContent=n?`في السلة: ${n} صنف`:'السلة فاضية'}
 function openCart(){const r=document.getElementById('rows');const ids=Object.keys(cart);
 r.innerHTML=ids.length?ids.map(id=>{const i=items.find(x=>x.id==id);return `<div class="row"><span>${i.name}</span><span class="qty"><button onclick="chg(${id},-1)">−</button> ${cart[id]} <button onclick="chg(${id},1)">+</button></span></div>`}).join(''):'<p>السلة فاضية، ضيف صنف الأول 🔥</p>';
